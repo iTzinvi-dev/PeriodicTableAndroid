@@ -51,14 +51,16 @@ body {
   pointer-events: none !important;
 }
 
-/* snippetDetails is a table cell. Hiding it with display:none collapses the periodic table. */
-@media (hover: none) {
-  #snippetDetails,
-  #snippet,
-  #snippetDetails .innerSnippet {
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
+/* snippetDetails is a table cell. Keep the cell in the layout, and show the preview when an element is selected. */
+#snippetDetails.preview-active,
+#snippetDetails.preview-active #snippet,
+#snippetDetails.preview-active .innerSnippet {
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+#snippetDetails.preview-active {
+  cursor: pointer;
 }
 
 /* Taps should not lift, shrink, or fade controls. Those effects hitch scrolling. */
