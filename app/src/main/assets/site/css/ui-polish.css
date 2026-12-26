@@ -174,3 +174,5 @@ html.theme-instant *::after {
     transition: none !important;
   }
 }
+
+#snippetDetails .innerSnippet{display:grid;grid-template-columns:minmax(150px,1fr) minmax(260px,1.5fr);gap:1rem;align-items:stretch}#snippetDetails #snippet,#snippetDetails #details{min-width:0;max-width:none}#snippetDetails #details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.25rem .75rem;align-content:center}#snippetDetails #detailRow1{grid-column:1/-1;font-weight:700}#snippetDetails [id^=valueRow]{overflow-wrap:anywhere}#snippetDetails [hidden]{display:none!important}@media(max-width:600px){#snippetDetails .innerSnippet{grid-template-columns:minmax(105px,.75fr) minmax(170px,1fr);gap:.5rem}#snippetDetails #details{font-size:.78rem}}
