@@ -177,4 +177,70 @@ html.theme-instant *::after {
   }
 }
 
-#snippetDetails .innerSnippet{display:grid;grid-template-columns:minmax(150px,1fr) minmax(260px,1.5fr);gap:1rem;align-items:stretch}#snippetDetails #snippet,#snippetDetails #details{min-width:0;max-width:none}#snippetDetails #details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.25rem .75rem;align-content:center}#snippetDetails #detailRow1{grid-column:1/-1;font-weight:700}#snippetDetails [id^=valueRow]{overflow-wrap:anywhere}#snippetDetails [hidden]{display:none!important}@media(max-width:600px){#snippetDetails .innerSnippet{grid-template-columns:minmax(105px,.75fr) minmax(170px,1fr);gap:.5rem}#snippetDetails #details{font-size:.78rem}}
+/* The preview cell is only three table rows tall. Size the cards to that cell so they stay above the element tiles. */
+#snippetDetails {
+  overflow: hidden;
+}
+
+#snippetDetails .innerSnippet {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0.55em;
+  padding: 0.35em;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+#snippetDetails #snippet,
+#snippetDetails #details {
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+#snippetDetails #snippet {
+  height: 100%;
+  width: auto;
+  max-height: 100%;
+  aspect-ratio: 1 / 1;
+  align-self: stretch;
+}
+
+#snippetDetails #details {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: 0.12em 0.7em;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  padding: 0.4em 0.65em;
+  font-size: 0.72em;
+}
+
+#snippetDetails #detailRow1 {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+#snippetDetails [id^="valueRow"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#snippetDetails [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  #snippetDetails #details {
+    justify-self: start;
+    width: min(100%, 22rem);
+  }
+}
