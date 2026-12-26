@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
  const panel=document.getElementById('snippetDetails'); if(!panel)return;
  const props=['detailSelect0','detailSelect1','detailSelect2','detailSelect3','detailSelect4','detailSelect5'].map(id=>document.getElementById(id)).filter(Boolean);
  const fields={phase:['Phase','phase'],density:['Density','density'],melting:['Melting Point','melting'],boiling:['Boiling Point','boiling'],electrons:['Electrons per shell','electrons'],config:['Electron Configuration','config'],discovered:['Discovered','discovered'],radius:['Atomic Radius','radius'],electronegativity:['Electronegativity','electronegativity'],ionization:['Ionization Potential','ionization'],oxidation:['Oxidation States','oxidation'],block:['Block','block'],fusion:['Heat of Fusion','fusion'],vaporization:['Heat of Vaporization','vaporization'],specificHeat:['Specific Heat Capacity','specificHeat'],covalent:['Covalent Radius','covalent'],volume:['Atomic Volume','volume'],thermal:['Thermal Conductivity','thermal'],crust:["Abundance in Earth's crust",'crust'],universe:['Abundance in Universe','universe']};
@@ -13,7 +13,7 @@
   if(n!==seq)return;
   props.forEach((s,i)=>{const key=s.value,def=fields[key],row=document.getElementById('detailRow'+(i+2)),val=document.getElementById('valueRow'+(i+2));if(!row||!val)return;row.textContent=def?def[0]:'';let out='';if(doc&&values[key])out=clean(doc.getElementById(values[key])); if(!out&&doc&&def){const labels=[...doc.querySelectorAll('.grayText')];const label=labels.find(x=>clean(x)?.toLowerCase()===def[0].toLowerCase());if(label)out=clean(label.nextElementSibling)}val.textContent=out&& !/^(undefined|null|nan)$/i.test(out)?out:'';row.hidden=!val.textContent;val.hidden=!val.textContent;});
  }
- document.querySelectorAll('#ptable a.elements').forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')render(tile(a))});a.addEventListener('click',e=>{e.preventDefault();render(tile(a))});a.addEventListener('touchstart',()=>{const t=tile(a);clearTimeout(a._previewTimer);a._previewTimer=setTimeout(()=>render(t),450)},{passive:true});a.addEventListener('touchend',()=>clearTimeout(a._previewTimer),{passive:true});});
+ document.querySelectorAll('a.elements').forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')render(tile(a))});a.addEventListener('click',e=>{e.preventDefault();render(tile(a))});a.addEventListener('touchstart',()=>{const t=tile(a);clearTimeout(a._previewTimer);a._previewTimer=setTimeout(()=>render(t),450)},{passive:true});a.addEventListener('touchend',()=>clearTimeout(a._previewTimer),{passive:true});});
  const table=document.getElementById('ptable');table?.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!current)panel.classList.remove('preview-active')});
  window.setDetail=function(i){const s=props[i];if(s){localStorage.setItem('elementPreviewProperties',JSON.stringify(props.map(x=>x.value)));if(current)render(current)}};
 })();

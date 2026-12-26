@@ -51,16 +51,6 @@ body {
   pointer-events: none !important;
 }
 
-/* snippetDetails is a table cell. Hiding it with display:none collapses the periodic table. */
-@media (hover: none) {
-  #snippetDetails,
-  #snippet,
-  #snippetDetails .innerSnippet {
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-}
-
 /* Taps should not lift, shrink, or fade controls. Those effects hitch scrolling. */
 .radio-toolbar label:active,
 .switch:active,
